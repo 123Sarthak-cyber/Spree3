@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Represents a registered user in the Splitwise Clone application.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique user ID from Firebase Auth." },
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "name": { "type": "string", "description": "User's display name." },
+        "photoURL": { "type": "string", "description": "User's profile avatar URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Date and time the user registered." }
+      },
+      "required": ["id", "email", "name"]
+    },
+    "Group": {
+      "title": "Expense Group",
+      "description": "A group created by users to share and track expenses together.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The group's unique identifier." },
+        "name": { "type": "string", "description": "Name of the expense group." },
+        "description": { "type": "string", "description": "A brief explanation of the group purpose." },
+        "createdBy": { "type": "string", "description": "The user ID of the creator of the group." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation." },
+        "members": { "type": "array", "description": "List of user IDs belonging to this group." }
+      },
+      "required": ["id", "name", "createdBy", "members"]
+    },
+    "Expense": {
+      "title": "Group Expense",
+      "description": "An expense item recorded in a group, with splits specifying how it is shared.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique expense identifier." },
+        "groupId": { "type": "string", "description": "The ID of the group this expense belongs to." },
+        "description": { "type": "string", "description": "What this expense was for (e.g., Dinner)." },
+        "amount": { "type": "number", "description": "Total expense cost." },
+        "paidBy": { "type": "string", "description": "The user ID who paid the full bill." },
+        "splitType": { "type": "string", "enum": ["equal", "unequal", "percentage", "shares"], "description": "How the expense is split." },
+        "splits": { "type": "array", "description": "Array of user splits containing userID and raw split details." },
+        "createdBy": { "type": "string", "description": "The user who entered the expense." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when this expense was logged." }
+      },
+      "required": ["id", "groupId", "description", "amount", "paidBy", "splitType", "splits", "createdBy", "createdAt"]
+    },
+    "Chat": {
+      "title": "Expense Discussion Comment",
+      "description": "A chat message posted inside an expense thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique message identifier." },
+        "expenseId": { "type": "string", "description": "The associated expense ID." },
+        "groupId": { "type": "string", "description": "The group ID this message relates to." },
+        "userId": { "type": "string", "description": "The sender's user ID." },
+        "userName": { "type": "string", "description": "The sender's descriptive display name." },
+        "text": { "type": "string", "description": "The message body." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of message sending." }
+      },
+      "required": ["id", "expenseId", "groupId", "userId", "userName", "text", "createdAt"]
+    },
+    "Settlement": {
+      "title": "Debt Settlement Payment",
+      "description": "A financial settlement recorded to wipe clean balance sheets between two group members.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique payment identifier." },
+        "groupId": { "type": "string", "description": "The group ID where this settlement is recorded." },
+        "fromUserId": { "type": "string", "description": "The debtor paying the money." },
+        "toUserId": { "type": "string", "description": "The creditor receiving the money." },
+        "amount": { "type": "number", "description": "The settling payment amount." },
+        "recordedBy": { "type": "string", "description": "The user ID who recorded this payment." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The settlement log timestamp." }
+      },
+      "required": ["id", "groupId", "fromUserId", "toUserId", "amount", "recordedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Stores user profiles including uid, email, display name, and avatar."
+    },
+    "groups": {
+      "schema": "Group",
+      "description": "Stores groups and lists of member references."
+    },
+    "expenses": {
+      "schema": "Expense",
+      "description": "Stores transaction amounts and splitting rules."
+    },
+    "settlements": {
+      "schema": "Settlement",
+      "description": "Stores settlement records of resolved debts between members."
+    },
+    "chats": {
+      "schema": "Chat",
+      "description": "Stores comments linked directly to specific expenses for live discussions."
+    }
+  }
+}

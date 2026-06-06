@@ -1,0 +1,6 @@
+{
+  "name": "Splitwise Clone",
+  "description": "A full-featured Splitwise clone with simple login, group management, flexible split options (equal, unequal, percentage, shares), settlement records, and real-time chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
